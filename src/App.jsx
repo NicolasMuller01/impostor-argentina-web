@@ -108,7 +108,7 @@ function ModeSelectScreen({ gameEngine }) {
                 <ul className="mode-features">
                   <li>Palabra secreta para civiles</li>
                   <li>Impostor recibe pista</li>
-                  <li>Votacion por sospechoso</li>
+                  <li>Votación por sospechoso</li>
                 </ul>
                 <span className="mode-tag">Empezá por acá</span>
                 <span className="mode-start">Jugar al Clásico <span aria-hidden="true">→</span></span>
@@ -145,31 +145,8 @@ function ModeSelectScreen({ gameEngine }) {
           </div>
         </StaggerContainer>
 
-        <GameInformation />
       </motion.div>
     </section>
-  );
-}
-
-function GameInformation() {
-  return (
-    <footer className="home-links">
-      <nav aria-label="Ayuda para jugar">
-        <a href="/como-jugar.html">Cómo jugar</a>
-        <a href="/palabras.html">Palabras</a>
-        <a href="/estrategias.html">Estrategias</a>
-      </nav>
-      <details className="home-more">
-        <summary>Más sobre el juego</summary>
-        <nav aria-label="Más información">
-          <a href="/variantes.html">Variantes</a>
-          <a href="/sobre-el-juego.html">Sobre el juego</a>
-          <a href="/contacto.html">Contacto</a>
-          <a href="/privacidad.html">Privacidad</a>
-          <a href="/terminos.html">Términos</a>
-        </nav>
-      </details>
-    </footer>
   );
 }
 
@@ -601,7 +578,7 @@ function RevealScreen({ gameEngine }) {
               : 'Describan la palabra sin decirla. El impostor tiene que chamuyar.'}
           </motion.p>
           <GlowButton onClick={() => setGameState(isRandomFactMode ? GAME_STATES.DISCUSSION : GAME_STATES.VOTING)}>
-            <FaHandshake /> {isRandomFactMode ? 'Empezar discusion' : 'Empezar ronda'}
+            <FaHandshake /> {isRandomFactMode ? 'Empezar discusión' : 'Empezar ronda'}
           </GlowButton>
         </motion.div>
       </section>
@@ -787,7 +764,7 @@ function DiscussionScreen({ gameEngine }) {
         transition={{ duration: 0.3 }}
       >
         <div className="panel-title-row">
-          <h3><FaComments /> Discusion - Ronda {roundNumber}</h3>
+          <h3><FaComments /> Discusión - Ronda {roundNumber}</h3>
         </div>
 
         <motion.p 
@@ -796,7 +773,7 @@ function DiscussionScreen({ gameEngine }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.1 }}
         >
-          Cada jugador comparte su dato. Cuando todos terminen, pasen a votacion.
+          Cada jugador comparte su dato. Cuando todos terminen, pasen a votación.
         </motion.p>
 
         <StaggerContainer stagger={0.08}>
@@ -871,7 +848,7 @@ function DiscussionScreen({ gameEngine }) {
         </div>
 
         <GlowButton onClick={startVoting} disabled={!canStartVoting} pulse={canStartVoting}>
-          <FaHandshake /> Ir a votacion
+          <FaHandshake /> Ir a votación
         </GlowButton>
       </motion.div>
     </section>
@@ -892,7 +869,7 @@ function VotingScreen({ gameEngine }) {
         transition={{ duration: 0.3 }}
       >
         <div className="panel-title-row">
-          <h3>Votacion - Ronda {roundNumber}</h3>
+          <h3>Votación - Ronda {roundNumber}</h3>
           {isRandomFactMode && (
             <motion.span 
               className="mode-indicator"
@@ -987,7 +964,7 @@ function EliminationScreen({ gameEngine }) {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          {isImposter ? <FaSkull /> : <FaTriangleExclamation />} Eliminacion
+          {isImposter ? <FaSkull /> : <FaTriangleExclamation />} Eliminación
         </motion.p>
         <motion.div 
           className="elimination-player"
@@ -1031,7 +1008,7 @@ function EliminationScreen({ gameEngine }) {
           transition={{ delay: 0.6 }}
         >
           {isImposter
-            ? 'Gran votacion. Le cortaron el juego al infiltrado.'
+            ? 'Gran votación. Le cortaron el juego al infiltrado.'
             : 'Se equivocaron. El impostor sigue entre ustedes.'}
         </motion.p>
         <motion.div 
@@ -1041,7 +1018,7 @@ function EliminationScreen({ gameEngine }) {
           transition={{ delay: 0.7 }}
         >
           <span>{alivePlayers} siguen en juego</span>
-          <span>{isImposter ? 'Ventaja ciudadana' : 'Sigue la tension'}</span>
+          <span>{isImposter ? 'Ventaja ciudadana' : 'Sigue la tensión'}</span>
         </motion.div>
         <GlowButton onClick={confirmElimination} pulse>
           Continuar
@@ -1206,6 +1183,15 @@ function ResultScreen({ gameEngine }) {
 
 function App() {
   const gameEngine = useGameEngine();
+  const isHome = gameEngine.gameState === GAME_STATES.HOME;
+
+  // The static guide in index.html only belongs under the home screen.
+  useEffect(() => {
+    document.documentElement.dataset.screen = isHome ? 'home' : 'game';
+    if (!isHome) {
+      window.scrollTo(0, 0);
+    }
+  }, [isHome]);
 
   let screen = null;
   let subtitle = '';
@@ -1219,22 +1205,22 @@ function App() {
     backHandler = null;
   } else if (gameEngine.gameState === GAME_STATES.CONFIG) {
     screen = <ConfigScreen gameEngine={gameEngine} onHome={gameEngine.goHome} />;
-    subtitle = 'Configuracion';
+    subtitle = 'Configuración';
   } else if (gameEngine.gameState === GAME_STATES.REVEAL) {
     screen = <RevealScreen gameEngine={gameEngine} />;
     subtitle = gameEngine.roundNumber > 1 ? `Ronda ${gameEngine.roundNumber}` : 'Tu palabra secreta';
     backHandler = null;
   } else if (gameEngine.gameState === GAME_STATES.DISCUSSION) {
     screen = <DiscussionScreen gameEngine={gameEngine} />;
-    subtitle = 'Discusion';
+    subtitle = 'Discusión';
     backHandler = null;
   } else if (gameEngine.gameState === GAME_STATES.VOTING) {
     screen = <VotingScreen gameEngine={gameEngine} />;
-    subtitle = 'Votacion';
+    subtitle = 'Votación';
     backHandler = null;
   } else if (gameEngine.gameState === GAME_STATES.ELIMINATION) {
     screen = <EliminationScreen gameEngine={gameEngine} />;
-    subtitle = 'Eliminacion';
+    subtitle = 'Eliminación';
     backHandler = null;
     isDramatic = true;
   } else if (gameEngine.gameState === GAME_STATES.RESULT) {
