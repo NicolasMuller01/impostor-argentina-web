@@ -27,6 +27,7 @@ import { Button3D, GlowButton } from './components/ui/Button3D';
 import { Card3D } from './components/ui/Card3D';
 import { useConfetti } from './components/effects/ConfettiEffect';
 import { FloatingParticles, FloatingIcon, PulseGlow } from './components/effects/FloatingParticles';
+import { SupportButton } from './components/ui/SupportButton';
 import { Tooltip } from './components/ui/Tooltip';
 
 function GameHeader({ subtitle, onBack, dark = false }) {
@@ -1238,6 +1239,7 @@ function App() {
           {screen}
         </PageTransition>
       </main>
+      {isHome && <SupportButton />}
     </div>
   );
 }
