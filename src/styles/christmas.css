@@ -1,0 +1,593 @@
+/*
+ * Tema navideño. Todas las reglas del tema viven acá.
+ * Para quitarlo: borrar este import en App.jsx junto con StringLights, Snowfall y
+ * SantaHat, y volver atrás los colores de ConfettiEffect, FloatingParticles y theme-color.
+ */
+:root {
+  --xmas-red: #c62828;
+  --xmas-red-dark: #8e1b1b;
+  --xmas-green: #1b5e3a;
+  --xmas-green-dark: #0f3d26;
+  --xmas-gold: #f6bf3b;
+  --xmas-snow: #fffaf3;
+  --xmas-ink: #2a1414;
+  --xmas-ink-soft: #5c3d3d;
+  --xmas-gold-ink: #734a00;
+  --xmas-line: rgba(142, 27, 27, 0.2);
+  --xmas-shadow: rgba(42, 20, 20, 0.12);
+  --xmas-red-fill: linear-gradient(135deg, #c62828, #a51f1f);
+  --xmas-green-fill: linear-gradient(135deg, #24754a, #1b5e3a);
+  --xmas-gold-fill: linear-gradient(180deg, #ffd465, #f6bf3b);
+
+  --sky-100: #fdecea;
+  --sky-300: #e57373;
+  --sky-500: var(--xmas-red);
+  --night-900: var(--xmas-green-dark);
+  --night-700: var(--xmas-green);
+  --gold-400: var(--xmas-gold);
+  --ok-500: var(--xmas-green);
+  --ink-900: var(--xmas-ink);
+  --ink-800: #4a1c1c;
+  --ink-700: var(--xmas-ink-soft);
+  --surface: rgba(255, 250, 243, 0.96);
+  --surface-strong: var(--xmas-snow);
+  --border: var(--xmas-line);
+}
+
+/* ---------- Fondo ---------- */
+/* Sin fondo en <html>: taparía la nieve, que va en z-index -1. */
+body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 250, 243, 0.16), transparent 42%),
+    radial-gradient(circle at 50% 108%, rgba(255, 250, 243, 0.2), transparent 46%),
+    linear-gradient(180deg, #1b5e3a 0%, #0f3d26 100%);
+  background-color: #0f3d26;
+  background-attachment: fixed;
+}
+
+.app-shell::before {
+  background: radial-gradient(circle at 50% 30%, rgba(255, 250, 243, 0.12), transparent 60%);
+}
+
+@media (min-width: 440px) {
+  .phone-viewport {
+    border-color: rgba(246, 191, 59, 0.35);
+    background: rgba(15, 61, 38, 0.35);
+    box-shadow: 0 26px 44px rgba(0, 0, 0, 0.3);
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- Nieve ---------- */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-snow span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: xmas-fall linear infinite;
+}
+
+.xmas-snow.still span {
+  opacity: var(--flake-opacity);
+  animation: none;
+}
+
+@keyframes xmas-fall {
+  0% { transform: translate3d(0, -12px, 0); opacity: 0; }
+  8%, 88% { opacity: var(--flake-opacity); }
+  50% { transform: translate3d(var(--flake-drift), 50vh, 0); }
+  100% { transform: translate3d(0, 101vh, 0); opacity: 0; }
+}
+
+/* ---------- Cabecera ---------- */
+.game-header {
+  border-color: rgba(246, 191, 59, 0.6);
+  border-top: 0;
+  background: linear-gradient(180deg, #c62828, #8e1b1b);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.game-header.dark {
+  border-color: rgba(248, 113, 113, 0.4);
+  background: linear-gradient(180deg, #2a0b0e, #4e1017);
+}
+
+.flag-stripe {
+  height: 8px;
+  background: repeating-linear-gradient(135deg, #c62828 0 9px, #fff 9px 18px);
+}
+
+.xmas-lights {
+  display: block;
+  width: 100%;
+  height: 18px;
+  color: rgba(15, 61, 38, 0.95);
+  pointer-events: none;
+}
+
+.game-header.dark .xmas-lights { color: rgba(255, 214, 214, 0.5); }
+.xmas-bulb { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.game-header-inner { padding-top: 4px; }
+.header-title h1 { color: #fff; }
+.header-title p { color: #ffe9c9; }
+
+.header-title span {
+  color: var(--xmas-ink);
+  background: var(--xmas-gold);
+  border-color: var(--xmas-gold);
+}
+
+.header-back,
+.header-back:hover {
+  background: rgba(42, 20, 20, 0.28);
+  color: #fff;
+}
+
+.header-back:hover { background: rgba(42, 20, 20, 0.45); }
+.game-header.dark .header-back.spacer { background: transparent; }
+.header-back:focus-visible { outline: 2px solid var(--xmas-gold); outline-offset: 2px; }
+
+/* ---------- Paneles ---------- */
+.panel,
+.mode-select-screen .panel {
+  background: var(--surface);
+  border-color: rgba(246, 191, 59, 0.55);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.dramatic-panel {
+  border-color: rgba(246, 191, 59, 0.7);
+  background: linear-gradient(160deg, #fffaf3, #fdf0e2);
+}
+
+.panel-title-row h3,
+.config-block h4,
+.round-start-title,
+.result-title,
+.mode-hero h2,
+.mode-card h3,
+.mode-info-panel h4,
+.content-intro h2,
+.information-card h3,
+.information-panel h3 { color: var(--xmas-red-dark); }
+
+.player-chip span,
+.category-card strong,
+.starter-spotlight h4,
+.round-start-card strong,
+.discussion-info strong,
+.result-stat strong,
+.secret-word,
+.portrait-card strong,
+.elimination-player h3,
+.instruction { color: var(--xmas-ink); }
+
+.round-pill,
+.round-start-kicker,
+.round-start-label,
+.round-start-tip,
+.portrait-card small,
+.elimination-kicker,
+.elimination-text,
+.result-stat span,
+.info-text,
+.discussion-instruction,
+.discussion-progress span,
+.voting-hint,
+.mode-hero p,
+.mode-select-screen .mode-hero p,
+.mode-card p,
+.mode-features li,
+.mode-info-step p,
+.content-intro > p:last-child,
+.information-card p,
+.information-panel p,
+.information-panel li,
+.information-source-note,
+.info-tooltip-icon { color: var(--xmas-ink-soft); }
+
+.inner-card,
+.player-chip,
+.round-start-card,
+.hint-card,
+.portrait-card,
+.discussion-card,
+.result-stat,
+.imposter-row,
+.information-card,
+.information-panel,
+.mode-info-panel,
+.inline-ad,
+.loading-badge {
+  background: #fff;
+  border-color: var(--xmas-line);
+  box-shadow: 0 2px 8px rgba(42, 20, 20, 0.06);
+}
+
+.player-chip:hover,
+.round-start-card:hover {
+  border-color: rgba(142, 27, 27, 0.4);
+  box-shadow: 0 4px 12px var(--xmas-shadow);
+}
+
+.player-chip button { color: var(--xmas-red); }
+
+.round-start-tip,
+.discussion-instruction {
+  background: rgba(27, 94, 58, 0.07);
+  border-color: rgba(27, 94, 58, 0.25);
+}
+
+.game-information,
+.site-footer,
+.faq-panel details { border-top-color: var(--xmas-line); }
+.site-footer,
+.inline-ad-placeholder,
+.inline-ad-label { color: var(--xmas-ink-soft); }
+.content-eyebrow,
+.site-footer a,
+.faq-panel summary { color: var(--xmas-red-dark); }
+.information-panel li::marker { color: var(--xmas-red); }
+.information-number { color: var(--xmas-gold-ink); }
+.loading-mask { background: linear-gradient(180deg, rgba(15, 61, 38, 0.12), rgba(15, 61, 38, 0.6)); }
+
+/* ---------- Etiquetas ---------- */
+.pill,
+.round-start-panel .pill {
+  background: var(--xmas-green-fill);
+  box-shadow: none;
+}
+
+.pill.danger { background: var(--xmas-red-fill); }
+
+.category-badge,
+.mode-badge,
+.mode-tag.new,
+.mode-select-screen .mode-tag.new,
+.starter-spotlight .round-start-label {
+  background: var(--xmas-gold-fill);
+  color: var(--xmas-ink);
+}
+
+.mode-tag { background: #fdecea; color: var(--xmas-red-dark); }
+.mode-indicator { background: rgba(246, 191, 59, 0.22); color: var(--xmas-gold-ink); }
+
+.error-line {
+  border-color: rgba(198, 40, 40, 0.4);
+  background: #fdecea;
+  color: var(--xmas-red-dark);
+}
+
+/* ---------- Botones ---------- */
+.primary-btn,
+.btn-3d-primary,
+.glow-btn {
+  color: #fff;
+  background: var(--xmas-red-fill);
+  box-shadow: 0 6px 0 #6b1212, 0 10px 26px rgba(142, 27, 27, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.primary-btn:hover,
+.glow-btn:hover {
+  box-shadow: 0 5px 0 #6b1212, 0 10px 28px rgba(142, 27, 27, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.primary-btn:active,
+.btn-3d-primary:active {
+  box-shadow: 0 3px 0 #6b1212, 0 6px 16px rgba(142, 27, 27, 0.4);
+}
+
+.glow-btn:disabled {
+  color: #5f4b4b;
+  background: #e6dbd0;
+  box-shadow: none;
+  text-shadow: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+.glow-btn:disabled::before { display: none; }
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 6px 0 #6b1212, 0 10px 26px rgba(142, 27, 27, 0.4), 0 0 0 0 rgba(246, 191, 59, 0.6); }
+  50% { box-shadow: 0 6px 0 #6b1212, 0 10px 26px rgba(142, 27, 27, 0.4), 0 0 0 12px rgba(246, 191, 59, 0); }
+}
+
+.secondary-btn,
+.btn-3d-secondary,
+.share-btn {
+  color: #fff;
+  background: var(--xmas-green-fill);
+}
+
+.secondary-btn,
+.btn-3d-secondary { box-shadow: 0 5px 0 var(--xmas-green-dark), 0 10px 22px rgba(15, 61, 38, 0.25); }
+.secondary-btn:hover { box-shadow: 0 5px 0 var(--xmas-green-dark), 0 12px 26px rgba(15, 61, 38, 0.3); }
+.secondary-btn:active,
+.btn-3d-secondary:active { box-shadow: 0 2px 0 var(--xmas-green-dark), 0 5px 14px rgba(15, 61, 38, 0.25); }
+.secondary-btn:disabled { box-shadow: none; }
+.share-btn:hover { box-shadow: 0 4px 12px rgba(15, 61, 38, 0.3); }
+
+.ghost-btn,
+.btn-3d-ghost {
+  color: var(--xmas-red-dark);
+  border-color: rgba(142, 27, 27, 0.4);
+  background: var(--xmas-snow);
+}
+
+.ghost-btn:hover,
+.btn-3d-ghost:hover {
+  background: #fdecea;
+  border-color: var(--xmas-red-dark);
+}
+
+.btn-3d-danger {
+  background: linear-gradient(135deg, #a51f1f, #7f1d1d);
+  box-shadow: 0 5px 0 #4e1017, 0 10px 25px rgba(78, 16, 23, 0.35);
+}
+
+.chip-btn { background: #f6e9dc; color: var(--xmas-ink-soft); }
+.chip-btn:hover { background: #f0dcc8; }
+
+/* Los elegidos se reconocen por el aro dorado, además del color. */
+.chip-btn.active,
+.chip-btn.danger {
+  color: #fff;
+  background: var(--xmas-green-fill);
+  box-shadow: 0 0 0 2px var(--xmas-snow), 0 0 0 4px #b8800f;
+}
+
+.chip-btn.danger { background: var(--xmas-red-fill); }
+
+.add-row input,
+.add-row input:focus { border-color: rgba(142, 27, 27, 0.45); box-shadow: none; }
+.add-row input:focus {
+  border-color: var(--xmas-red);
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.25);
+}
+.add-row input::placeholder { color: #7a5c5c; }
+
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.ghost-btn:focus-visible,
+.glow-btn:focus-visible,
+.share-btn:focus-visible,
+.chip-btn:focus-visible,
+.category-card:focus-visible,
+.mode-card:focus-visible,
+.reveal-card-3d:focus-visible {
+  outline: 3px solid var(--xmas-ink);
+  outline-offset: 4px;
+}
+
+/* ---------- Home ---------- */
+.mode-hero { background: linear-gradient(180deg, rgba(198, 40, 40, 0.08), rgba(246, 191, 59, 0.1)); }
+
+.home-emblem {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  margin-top: 8px;
+  border-color: var(--xmas-gold);
+  background: linear-gradient(145deg, #24754a, #0f3d26);
+  color: var(--xmas-snow);
+  font-size: 25px;
+  box-shadow: 0 4px 10px rgba(15, 61, 38, 0.25);
+}
+
+.xmas-hat {
+  position: absolute;
+  top: -19px;
+  right: -20px;
+  width: 44px;
+  height: 33px;
+  transform: rotate(16deg);
+}
+
+.mode-select-screen .classic-mode {
+  border-color: var(--xmas-red);
+  background: linear-gradient(145deg, #fdecea, #fff 70%);
+  box-shadow: 0 6px 18px rgba(142, 27, 27, 0.14);
+}
+
+.mode-select-screen .fact-mode {
+  border: 2px solid rgba(27, 94, 58, 0.45);
+  background: linear-gradient(145deg, #eaf5ee, #fff 70%);
+  box-shadow: 0 3px 10px rgba(15, 61, 38, 0.08);
+}
+
+/* El brillo va detrás del texto para no quitarle contraste. */
+.mode-card::before,
+.mode-card::after { z-index: -1; }
+
+.mode-card.classic-mode:hover { background: linear-gradient(145deg, #fbdedb, #fff 75%); }
+.mode-card.fact-mode:hover {
+  border-color: var(--xmas-green);
+  background: linear-gradient(145deg, #dceee3, #fff 75%);
+}
+.mode-select-screen .mode-card:hover { box-shadow: 0 18px 36px rgba(42, 20, 20, 0.2); }
+
+.classic-mode .mode-card-icon,
+.step-number { background: var(--xmas-red-fill); }
+.fact-mode .mode-card-icon { background: var(--xmas-green-fill); }
+.classic-mode .mode-tag { background: var(--xmas-red-dark); color: #fff; }
+.mode-features li::before { color: var(--xmas-green); }
+
+.mode-start,
+.hg-more {
+  background: var(--xmas-red-fill);
+  box-shadow: 0 4px 10px rgba(142, 27, 27, 0.2);
+}
+
+.mode-alternative { color: var(--xmas-green); border-top-color: rgba(27, 94, 58, 0.25); }
+
+/* ---------- Configuración ---------- */
+.config-hero-mask {
+  background: linear-gradient(145deg, rgba(142, 27, 27, 0.9), rgba(15, 61, 38, 0.82));
+}
+
+.hero-eyebrow { opacity: 1; }
+.config-hero-pills span { color: var(--xmas-red-dark); background: var(--xmas-snow); }
+
+.category-card {
+  position: relative;
+  border-color: var(--xmas-line);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(42, 20, 20, 0.06);
+}
+
+.category-card:hover { box-shadow: 0 6px 16px var(--xmas-shadow); }
+
+.category-card.selected {
+  border-color: var(--xmas-green);
+  background: linear-gradient(180deg, #f1f8f3, #dceee3);
+  box-shadow: 0 4px 14px rgba(27, 94, 58, 0.2);
+}
+
+.category-card.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--xmas-green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- Revelar ----------
+ * El frente es papel de regalo, igual para todos: depende solo de :not(.is-revealed),
+ * nunca de la clase de rol. */
+.reveal-card-3d { box-shadow: 0 16px 34px rgba(42, 20, 20, 0.28); }
+.reveal-card-3d:hover { box-shadow: 0 20px 42px rgba(42, 20, 20, 0.32); }
+
+.reveal-card-3d:not(.is-revealed) {
+  background:
+    linear-gradient(90deg, transparent calc(50% - 15px), #f6bf3b calc(50% - 15px) calc(50% + 15px), transparent calc(50% + 15px)),
+    linear-gradient(180deg, transparent calc(50% - 15px), #f6bf3b calc(50% - 15px) calc(50% + 15px), transparent calc(50% + 15px)),
+    repeating-linear-gradient(135deg, #fffaf3 0 16px, #f7d9d3 16px 22px, #fffaf3 22px 38px, #d3e6da 38px 44px);
+}
+
+.reveal-card-3d-front .reveal-card-icon {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--xmas-gold);
+  border-radius: 50%;
+  background: var(--xmas-snow);
+}
+
+.reveal-card-hint {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--xmas-ink);
+  color: #fff;
+  font-weight: 800;
+  opacity: 1;
+}
+
+.reveal-card-3d-citizen.is-revealed {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.12) 0 2px, transparent 3px) 0 0 / 26px 26px,
+    linear-gradient(160deg, #24754a, #0f3d26);
+}
+
+.reveal-card-3d-imposter.is-revealed {
+  background:
+    repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.14) 0 14px, transparent 14px 28px),
+    linear-gradient(160deg, #c62828, #6b1212);
+}
+
+.reveal-card-role { background: rgba(0, 0, 0, 0.3); }
+.reveal-card-hint-text { opacity: 1; }
+
+/* ---------- Ronda, discusión y votación ---------- */
+.starter-spotlight {
+  border-color: rgba(246, 191, 59, 0.8);
+  background:
+    radial-gradient(circle at 80% 0%, rgba(246, 191, 59, 0.3), transparent 40%),
+    #fff;
+}
+
+.starter-spotlight span { color: var(--xmas-green); background: rgba(27, 94, 58, 0.1); }
+
+.discussion-card.shared {
+  border-color: rgba(27, 94, 58, 0.5);
+  background: #eaf5ee;
+}
+
+.fact-badge { color: var(--xmas-green); background: rgba(27, 94, 58, 0.1); }
+.pending-badge { color: var(--xmas-ink-soft); background: rgba(42, 20, 20, 0.07); }
+.progress-bar { background: rgba(142, 27, 27, 0.15); }
+.progress-fill { background: linear-gradient(90deg, #f6bf3b, #1b5e3a); }
+
+/* ---------- Eliminación y resultado ---------- */
+.elimination-panel.safe { border-color: var(--xmas-green); }
+.elimination-panel.danger {
+  border-color: var(--xmas-red);
+  background: linear-gradient(165deg, #fff5f3, #fde3df);
+}
+.elimination-player img { border-color: var(--xmas-green); box-shadow: 0 8px 14px rgba(42, 20, 20, 0.2); }
+.elimination-panel.danger .elimination-player img { border-color: var(--xmas-red); }
+.elimination-meta span {
+  border-color: var(--xmas-line);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--xmas-ink-soft);
+}
+
+.result-hero.citizens {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(246, 191, 59, 0.45), transparent 36%),
+    linear-gradient(160deg, #eaf5ee, #cfe6d8 70%);
+}
+
+.citizen-win h3 { color: var(--xmas-green-dark); }
+.citizen-win p { color: #2f4a3b; }
+.imposter-row span { color: var(--xmas-red); }
+
+/* ---------- Guía de la home (index.html) ---------- */
+.home-guide { color: var(--xmas-ink-soft); }
+.hg-card {
+  border-color: rgba(246, 191, 59, 0.55);
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+.hg-card h1,
+.hg-card h2,
+.hg-card a,
+.hg-eyebrow { color: var(--xmas-red-dark); }
+.hg-steps li::before {
+  background: var(--xmas-green);
+  border-color: var(--xmas-green);
+  color: #fff;
+}
+.hg-faq details,
+.hg-faq details:last-child { border-color: var(--xmas-line); }
+.hg-faq summary::after { background: #fdecea; color: var(--xmas-red-dark); }
+.hg-links a { border-color: var(--xmas-line); background: #fff; }
+.hg-links span { color: var(--xmas-ink-soft); }
+.hg-footer a { color: var(--xmas-snow); }
+.home-guide a:focus-visible,
+.hg-faq summary:focus-visible { outline-color: var(--xmas-red); }
+.home-guide .hg-footer a:focus-visible { outline-color: var(--xmas-gold); }
