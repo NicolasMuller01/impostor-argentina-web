@@ -16,6 +16,7 @@ import {
 import { FaRandom } from 'react-icons/fa';
 import './App.css';
 import './styles/animations.css';
+import './styles/christmas.css';
 import { CATEGORIES } from './data/words';
 import { FACT_CATEGORIES } from './data/facts';
 import { AVATARS } from './assets/avatars';
@@ -26,14 +27,16 @@ import { PageTransition, StaggerContainer, StaggerItem } from './components/Page
 import { Button3D, GlowButton } from './components/ui/Button3D';
 import { Card3D } from './components/ui/Card3D';
 import { useConfetti } from './components/effects/ConfettiEffect';
-import { FloatingParticles, FloatingIcon, PulseGlow } from './components/effects/FloatingParticles';
+import { FloatingIcon, PulseGlow } from './components/effects/FloatingParticles';
+import { SantaHat, Snowfall, StringLights } from './components/effects/ChristmasDecor';
 import { SupportButton } from './components/ui/SupportButton';
 import { Tooltip } from './components/ui/Tooltip';
 
 function GameHeader({ subtitle, onBack, dark = false }) {
   return (
     <header className={`game-header ${dark ? 'dark' : ''}`}>
-      <div className="flag-stripe" />
+      <div className="flag-stripe" aria-hidden="true" />
+      <StringLights />
       <div className="game-header-inner">
         <button type="button" className="header-back" onClick={onBack} disabled={!onBack} aria-label="Volver">
           {onBack ? <FaArrowLeft /> : null}
@@ -54,7 +57,6 @@ function ModeSelectScreen({ gameEngine }) {
 
   return (
     <section className="screen mode-select-screen">
-      <FloatingParticles count={15} className="screen-particles" />
       <motion.div 
         className="panel"
         initial={{ opacity: 0, y: 20 }}
@@ -68,7 +70,7 @@ function ModeSelectScreen({ gameEngine }) {
           transition={{ delay: 0.1, duration: 0.3 }}
         >
           <div className="mode-hero-content">
-            <div className="home-emblem" aria-hidden="true"><FaUserSecret /></div>
+            <div className="home-emblem" aria-hidden="true"><FaUserSecret /><SantaHat /></div>
             <motion.h2
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -330,7 +332,7 @@ function ConfigScreen({ gameEngine, onHome }) {
               }}
               placeholder="Nombre del jugador"
               aria-label="Nombre del jugador"
-              whileFocus={{ scale: 1.01, boxShadow: '0 0 0 3px rgba(38, 148, 232, 0.2)' }}
+              whileFocus={{ scale: 1.01, boxShadow: '0 0 0 3px rgba(198, 40, 40, 0.25)' }}
             />
             <motion.button 
               type="button" 
@@ -1054,7 +1056,6 @@ function ResultScreen({ gameEngine }) {
 
   return (
     <section className={`screen result-screen ${isCitizensWinner ? '' : 'dark'}`}>
-      <FloatingParticles count={isCitizensWinner ? 30 : 0} className="result-particles" />
       <motion.div 
         className="panel result-panel dramatic-panel"
         initial={{ opacity: 0, scale: 0.9, y: 30 }}
@@ -1232,15 +1233,18 @@ function App() {
   }
 
   return (
-    <div className="phone-viewport">
-      <main className="app-shell">
-        <GameHeader subtitle={subtitle} onBack={backHandler} dark={darkHeader} />
-        <PageTransition stateKey={gameEngine.gameState} dramatic={isDramatic}>
-          {screen}
-        </PageTransition>
-      </main>
-      {isHome && <SupportButton />}
-    </div>
+    <>
+      <Snowfall />
+      <div className="phone-viewport">
+        <main className="app-shell">
+          <GameHeader subtitle={subtitle} onBack={backHandler} dark={darkHeader} />
+          <PageTransition stateKey={gameEngine.gameState} dramatic={isDramatic}>
+            {screen}
+          </PageTransition>
+        </main>
+        {isHome && <SupportButton />}
+      </div>
+    </>
   );
 }
 

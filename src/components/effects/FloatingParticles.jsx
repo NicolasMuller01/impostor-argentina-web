@@ -5,7 +5,7 @@ import { prefersReducedMotion } from '../../utils/animations';
 
 export function FloatingParticles({ 
   count = 20, 
-  colors = ['#75ACEC', '#F6BF3B', '#FFFFFF'],
+  colors = ['#C62828', '#F6BF3B', '#FFFFFF'],
   className = ''
 }) {
   const shouldAnimate = !prefersReducedMotion();

@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 
+const CHRISTMAS_COLORS = ['#C62828', '#1B5E3A', '#F6BF3B', '#FFFFFF'];
+
 // eslint-disable-next-line react-refresh/only-export-components
 export function useConfetti() {
   const fireConfetti = (options = {}) => {
@@ -8,7 +10,7 @@ export function useConfetti() {
       particleCount: 100,
       spread: 70,
       origin: { y: 0.6 },
-      colors: ['#75ACEC', '#FFFFFF', '#F6BF3B', '#5BA3D9', '#FFE08A']
+      colors: CHRISTMAS_COLORS
     };
     
     confetti({
@@ -27,14 +29,14 @@ export function useConfetti() {
         angle: 60,
         spread: 55,
         origin: { x: 0 },
-        colors: ['#75ACEC', '#FFFFFF', '#F6BF3B']
+        colors: CHRISTMAS_COLORS
       });
       confetti({
         particleCount: 3,
         angle: 120,
         spread: 55,
         origin: { x: 1 },
-        colors: ['#75ACEC', '#FFFFFF', '#F6BF3B']
+        colors: CHRISTMAS_COLORS
       });
       
       if (Date.now() < end) {
@@ -58,7 +60,7 @@ export function useConfetti() {
   const fireArgentina = () => {
     const duration = 4000;
     const end = Date.now() + duration;
-    const colors = ['#75ACEC', '#FFFFFF', '#F6BF3B'];
+    const colors = CHRISTMAS_COLORS;
     
     (function frame() {
       confetti({
