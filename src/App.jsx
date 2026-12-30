@@ -29,6 +29,7 @@ import { Card3D } from './components/ui/Card3D';
 import { useConfetti } from './components/effects/ConfettiEffect';
 import { FloatingIcon, PulseGlow } from './components/effects/FloatingParticles';
 import { SantaHat, Snowfall, StringLights } from './components/effects/ChristmasDecor';
+import { SupportButton } from './components/ui/SupportButton';
 import { Tooltip } from './components/ui/Tooltip';
 
 function GameHeader({ subtitle, onBack, dark = false }) {
@@ -1241,6 +1242,7 @@ function App() {
             {screen}
           </PageTransition>
         </main>
+        {isHome && <SupportButton />}
       </div>
     </>
   );

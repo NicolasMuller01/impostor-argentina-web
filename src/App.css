@@ -2198,3 +2198,30 @@ html[data-screen='home'] .app-shell { padding-bottom: 14px; }
 .hg-footer a:hover, .hg-links a:hover strong { text-decoration: underline; }
 .home-guide a:focus-visible, .hg-faq summary:focus-visible { outline: 2px solid #126aa5; outline-offset: 3px; border-radius: 6px; }
 @media (min-width: 440px) { .home-guide { margin-top: 18px; } }
+
+/* Floating support button (portaled to body, home screen only). */
+.support-float {
+  position: fixed;
+  z-index: 30;
+  right: max(12px, env(safe-area-inset-right), calc((100% - var(--phone-width)) / 2));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+.support-toggle { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid rgba(10, 22, 40, .12); border-radius: 999px; background: var(--gold-400); color: var(--ink-900); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(16, 47, 79, .24); }
+.support-panel { position: absolute; right: 0; bottom: calc(100% + 10px); width: min(280px, calc(100vw - 24px)); padding: 8px 16px 12px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface-strong); color: var(--ink-900); box-shadow: 0 14px 36px rgba(16, 47, 79, .24); }
+.support-panel[hidden] { display: none; }
+.support-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.support-title { font-size: 14px; font-weight: 800; }
+.support-close { width: 44px; height: 44px; flex: none; display: grid; place-items: center; margin-right: -12px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-700); font-size: 16px; cursor: pointer; }
+.support-alias { margin: 2px 0 10px; padding: 10px 12px; border: 1px dashed var(--sky-500); border-radius: 12px; font-size: 16px; font-weight: 700; text-align: center; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.support-copy { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--ink-900); color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.support-copy:disabled { opacity: .5; cursor: not-allowed; }
+.support-status { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; line-height: 1.5; text-align: center; }
+.support-float button:focus-visible { outline: 3px solid #126aa5; outline-offset: 2px; }
+/* Keeps the guide footer reachable above the button. */
+html[data-screen='home'] body:has(> .support-float) .home-guide { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: no-preference) {
+  .support-toggle { transition: transform .15s ease; }
+  .support-toggle:hover { transform: translateY(-2px); }
+  .support-panel { animation: support-panel-in .16s ease-out; }
+}
+@keyframes support-panel-in { from { opacity: 0; transform: translateY(6px); } }
